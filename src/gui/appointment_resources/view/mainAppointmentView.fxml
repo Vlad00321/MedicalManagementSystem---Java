@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <HBox spacing="30" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+            <children>
+                <!-- Table - takes most space -->
+                <TableView fx:id="appointmentTableView" prefHeight="380.0" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="appointmentIDColumn" prefWidth="120.0" text="Appointment ID" />
+                        <TableColumn fx:id="patientIDColumn" prefWidth="100.0" text="Patient ID" />
+                        <TableColumn fx:id="appointmentDateColumn" prefWidth="180.0" text="Appointment Date" />
+                    </columns>
+                </TableView>
+
+                <!-- Buttons Column -->
+                <VBox alignment="TOP_CENTER" prefWidth="200" spacing="40">
+                    <!-- Action Buttons -->
+                    <VBox alignment="CENTER" spacing="15">
+                        <Button mnemonicParsing="false" onAction="#addAppointmentButtonHandler" prefWidth="120" text="➕ Add" />
+                        <Button mnemonicParsing="false" onAction="#updateAppointmentButtonHandler" prefWidth="120" text="✏️ Edit" />
+                        <Button mnemonicParsing="false" onAction="#deleteAppointmentButtonHandler" prefWidth="120" text="❌ Delete" />
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+                     <children>
+                        <Button fx:id="undoAppointmentActionButton" mnemonicParsing="false" onAction="#undoAppointmentActionButtonHandler" text="↩️ Undo" />
+                        <Button fx:id="redoAppointmentActionButton" mnemonicParsing="false" onAction="#redoAppointmentActionButtonHandler" text="↪️ Redo" />
+                     </children>
+                  </HBox>
+                    </VBox>
+
+                    <!-- Filter Section -->
+                    <VBox alignment="CENTER" spacing="10">
+                        <VBox alignment="CENTER_LEFT" spacing="8">
+                     <CheckBox fx:id="todayAppointmentsCheckBox" mnemonicParsing="false" text="Today's Appointments" />
+                     <CheckBox fx:id="patientIDFilterCheckBox" mnemonicParsing="false" text="Filter By Patient ID" />
+                     <TextField fx:id="patientIDFilterTextField" />
+                        </VBox>
+                        <Button fx:id="filterAppointmentsButton" mnemonicParsing="false" onAction="#applyFilterButtonHandler" prefWidth="120" text="🔍 Apply Filter" />
+                  <Button fx:id="clearFiltersButton" mnemonicParsing="false" onAction="#clearFiltersButtonHandler" text="🔄 Clear Filter(s)" />
+                    </VBox>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

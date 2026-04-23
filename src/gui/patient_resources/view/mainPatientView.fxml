@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Separator?>
+
+<AnchorPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <HBox layoutX="51.0" layoutY="52.0" prefHeight="480.0" prefWidth="680.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0">
+            <children>
+                <TableView fx:id="patientTableView" prefHeight="480.0" prefWidth="400.0">
+                    <columns>
+                        <TableColumn fx:id="patientIDColumn" prefWidth="75.0" text="ID" />
+                        <TableColumn fx:id="patientNameColumn" prefWidth="75.0" text="Name" />
+                        <TableColumn fx:id="patientEmailColumn" prefWidth="75.0" text="Email" />
+                        <TableColumn fx:id="patientTelephoneNumberColumn" prefWidth="110.0" text="TelephoneNumber" />
+                    </columns>
+                </TableView>
+                <VBox alignment="CENTER" prefHeight="480.0" prefWidth="280.0" spacing="15.0">
+                    <children>
+                        <!-- CRUD Operations -->
+                        <Button onAction="#addPatientButtonHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="➕ Add" />
+                        <Button onAction="#updatePatientButtonHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="✏️ Edit" />
+                        <Button onAction="#deletePatientButtonHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="❌ Delete" />
+
+                        <Separator prefWidth="200.0" />
+
+                        <!-- Undo/Redo -->
+                        <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="30.0">
+                            <children>
+                                <Button fx:id="undoPatientActionButton" mnemonicParsing="false" onAction="#undoPatientActionButtonHandler" text="↩️ Undo" />
+                                <Button fx:id="redoPatientActionButton" mnemonicParsing="false" onAction="#redoPatientActionButtonHandler" text="↪️ Redo" />
+                            </children>
+                        </HBox>
+
+                        <Separator prefWidth="200.0" />
+
+                        <!-- Reports Section -->
+                        <Button onAction="#findPatientByNameReportHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="🔍 Find by Name" />
+                        <Button onAction="#getPhoneByIdReportHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="📞 Get Phone by ID" />
+                        <Button onAction="#patientsByDomainReportHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="📧 Patients by Domain" />
+                        <Button onAction="#countByFirstLetterReportHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="🔤 Count by Letter" />
+                        <Button onAction="#incompleteInfoReportHandler" style="-fx-font-size: 14; -fx-padding: 8 15;" text="⚠️ Incomplete Info" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

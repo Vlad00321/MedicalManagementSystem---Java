@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "John Smith",
+    "email": "john.smith@email.com",
+    "telephoneNumber": "+1-555-0123"
+  },
+  {
+    "id": 2,
+    "name": "Maria Garcia",
+    "email": "maria.garcia@email.com",
+    "telephoneNumber": "+1-555-0124"
+  },
+  {
+    "id": 3,
+    "name": "David Chen",
+    "email": "david.chen@email.com",
+    "telephoneNumber": "+1-555-0125"
+  },
+  {
+    "id": 4,
+    "name": "Sarah Johnson",
+    "email": "sarah.j@email.com",
+    "telephoneNumber": "+1-555-0126"
+  },
+  {
+    "id": 5,
+    "name": "Robert Williams",
+    "email": "robert.w@email.com",
+    "telephoneNumber": "+1-555-0127"
+  },
+  {
+    "id": 6,
+    "name": "tst3",
+    "email": "tezt4",
+    "telephoneNumber": "hubijk"
+  }
+]
